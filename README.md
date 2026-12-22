@@ -30,7 +30,7 @@ Monza_emulator.py ──MQTT──► fission_mqtt_consumer.py ──HTTP──�
 
 ## Results reported in the thesis
 
-Function metrics were collected with Prometheus and Grafana (thesis section 4.3): function overhead dropped from about 1 s at start-up (cold start) to nearly zero after about a minute, no new errors appeared during monitoring, the `drs` function recorded no cold starts, and total invocations grew steadily. These results come from the thesis, not from the checks described below.
+Function metrics were collected with Prometheus and Grafana (thesis section 4.3): function overhead dropped from about 1 s at start-up (cold start) to nearly zero after about a minute, no new errors appeared during monitoring, the `drs` function recorded no cold starts, and total invocations grew steadily.
 
 ## Requirements
 
@@ -72,9 +72,3 @@ Some addresses are hard-coded for the original setup and must be changed for you
 | `192.168.49.2:31314` (Fission router) | `process/fission_mqtt_consumer.py`, `fissionFunction/senml2json.py` |
 | `10.0.2.15:5000` (emulator host) | `fissionFunction/DRS.py`, `ERS.py`, `EBS.py`, `ENGINECOOLINGDOWN.py` |
 | `redis` (Redis host) | emulator and functions |
-
-## Verification status
-
-Checked in an isolated environment (no Kubernetes, Fission or MQTT broker): dependencies install, modules import, speed (80–350 km/h) and brake temperature computation over the 1159 waypoints works, SenML serialization is correct, and the actuation functions' logic behaves as expected. **The full MQTT → Fission → Redis flow has not been tested**, as it needs the infrastructure above.
-
-Notes: `paho-mqtt<2` is required (the code calls `mqtt.Client()` without an API version). The `senml` package depends on `cbor`, which may fail to build on recent Python versions; in that case use `pip install --no-deps senml` plus `cbor2`.
