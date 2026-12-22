@@ -1,6 +1,8 @@
 # Serverless Architecture – Vehicle Telemetry and Actuation (Monza)
 
-Thesis project: a **digital twin of a race car** driving around the Monza circuit. An emulator generates telemetry and sends it over **MQTT** to a chain of **[Fission](https://fission.io/) serverless functions** running on Kubernetes. The functions store the data in **Redis** and automatically decide on actuations (DRS, ERS, EBS, engine cooling), which are sent back to the vehicle over HTTP.
+Code of the bachelor's thesis *"Progettazione e Implementazione di Architetture Serverless in Scenari di Edge Computing"* (Design and Implementation of Serverless Architectures in Edge Computing Scenarios), University of Modena and Reggio Emilia, A.Y. 2023-2024. The full thesis (in Italian) is in [`docs/Tesi_DavideLuppi.pdf`](docs/Tesi_DavideLuppi.pdf); the use case is described in Chapter 4.
+
+The use case emulates a **Formula 1 car** driving around the Monza circuit. An emulator generates telemetry and sends it over **MQTT** to a chain of **[Fission](https://fission.io/) serverless functions** running on Kubernetes. The functions store the data in **Redis** and automatically decide on actuations (DRS, ERS, EBS, engine cooling), which are sent back to the vehicle over HTTP.
 
 ## Architecture
 
@@ -24,7 +26,11 @@ Monza_emulator.py ──MQTT──► fission_mqtt_consumer.py ──HTTP──�
 4. **`model/`** – `Vehicle`, `VehicleDescriptor`, `VehicleTelemetryData`, `VehicleActuations` and `GeoLocation` classes.
 5. **`utils/util.py`** – target speed computed from the Menger curvature of the waypoints (polynomial inspired by Formula Student) and a simple brake temperature model.
 6. **`conf/mqtt_conf_param.py`** – MQTT broker settings (default `127.0.0.1:1883`).
-7. **`fission.txt`** – notes (in Italian) with the Fission/Docker commands used: timers, HTTP triggers, dependencies.
+7. **`fission.txt`** – notes with the Fission/Docker commands used: timers, HTTP triggers, dependencies.
+
+## Results reported in the thesis
+
+Function metrics were collected with Prometheus and Grafana (thesis section 4.3): function overhead dropped from about 1 s at start-up (cold start) to nearly zero after about a minute, no new errors appeared during monitoring, the `drs` function recorded no cold starts, and total invocations grew steadily. These results come from the thesis, not from the checks described below.
 
 ## Requirements
 

@@ -1,74 +1,70 @@
 TIMER:
 
-    creo la funzione che mi fa la print di hello world:
+    create a function that prints "hello world":
     fission function create --name hello-py --env python --code hello.py
 
-    assegno un timer a questa funzione di 10s:
+    attach a 10-second timer to this function:
     fission timer create --name tensecond --function hello-py --cron "*/10 * * * * *"
 
-    osservo che ogni 10 secondi leggo helloword:
+    check that "hello world" is printed every 10 seconds:
     fission fn logs --name hello-py --follow=true
 
-    per vedere tutti i timer:
+    list all timers:
     fission timer list
 
-FISSION TRIGGER:
+HTTP TRIGGER:
 
-    creo la funzione che mi fa la print di hello world:
+    create a function that prints "hello world":
     fission function create --name hellotrigger-py --env python --code hellotrigger.py
 
-    assegno un trigger http a questa funzione:
+    attach an HTTP trigger to this function:
     fission httptrigger create --url /hello --method GET --function hellotrigger-py --name hellotrigger
 
-    testo chiamando questa funzione:
+    test it by calling the function:
     curl http://$FISSION_ROUTER/hello
     (FISSION_ROUTER=192.168.49.2:31314)
 
-    per vedere tutti i trigger:
+    list all triggers:
     fission route list
 
-CHAIN TRIGGER:
+CHAINED TRIGGERS:
 
-    utilizzo la libreria httplib2, per cui non devo creare il pacchetto per la dependency
-    
+    this example uses the httplib2 library, so there is no need to build a package for the dependency
+
     fission function create --name get-py --env python --code get.py
 
     fission fn test --name=get-py
-    
+
     fission fn logs --name=get-py
-    
-    
- DOCKER:
- 
- 	per modificare le dipendenze devo modificare il file requirements.txt nella cartella
- 	envirorments/python
- 	
- 	cd environments/python
 
-	poi eseguire questi tre comandi:
-	
-	docker build -t luppidavide388645/python-env --build-arg PY_BASE_IMG=3.9 .
-	docker push luppidavide388645/python-env
-	fission env update --name python --image luppidavide388645/python-env ...
-	
-	
-	per entrare nel docker 
-	sdocker run -it --entrypoint /bin/bash luppidavide388645/python-env
-	
-DIPENDENZE:
 
-	prima deee vo fare i passaggi nella sezione DOCKER ed aggiungere le dipendenze
+DOCKER:
 
-	fission function create --name numpytest --env python --code user.py
-	
-	fission fn test --name=numpytest
-	
+    to change the dependencies, edit the requirements.txt file in the
+    environments/python folder:
+
+    cd environments/python
+
+    then run these three commands:
+
+    docker build -t luppidavide388645/python-env --build-arg PY_BASE_IMG=3.9 .
+    docker push luppidavide388645/python-env
+    fission env update --name python --image luppidavide388645/python-env ...
+
+
+    to open a shell inside the container:
+    docker run -it --entrypoint /bin/bash luppidavide388645/python-env
+
+
+DEPENDENCIES:
+
+    first follow the steps in the DOCKER section and add the dependencies
+
+    fission function create --name numpytest --env python --code user.py
+
+    fission fn test --name=numpytest
+
 
 GENERAL RULES:
 
-	The return type must be a string, dict, tuple, Response instance, or WSGI callable
-
-
-    
-
-
+    The return type must be a string, dict, tuple, Response instance, or WSGI callable
