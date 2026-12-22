@@ -1,0 +1,9 @@
+paho-mqtt<2
+gpxpy
+redis
+flask
+requests
+httplib2
+senml
+cbor2
+attrs

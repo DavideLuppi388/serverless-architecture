@@ -1,0 +1,74 @@
+TIMER:
+
+    creo la funzione che mi fa la print di hello world:
+    fission function create --name hello-py --env python --code hello.py
+
+    assegno un timer a questa funzione di 10s:
+    fission timer create --name tensecond --function hello-py --cron "*/10 * * * * *"
+
+    osservo che ogni 10 secondi leggo helloword:
+    fission fn logs --name hello-py --follow=true
+
+    per vedere tutti i timer:
+    fission timer list
+
+FISSION TRIGGER:
+
+    creo la funzione che mi fa la print di hello world:
+    fission function create --name hellotrigger-py --env python --code hellotrigger.py
+
+    assegno un trigger http a questa funzione:
+    fission httptrigger create --url /hello --method GET --function hellotrigger-py --name hellotrigger
+
+    testo chiamando questa funzione:
+    curl http://$FISSION_ROUTER/hello
+    (FISSION_ROUTER=192.168.49.2:31314)
+
+    per vedere tutti i trigger:
+    fission route list
+
+CHAIN TRIGGER:
+
+    utilizzo la libreria httplib2, per cui non devo creare il pacchetto per la dependency
+    
+    fission function create --name get-py --env python --code get.py
+
+    fission fn test --name=get-py
+    
+    fission fn logs --name=get-py
+    
+    
+ DOCKER:
+ 
+ 	per modificare le dipendenze devo modificare il file requirements.txt nella cartella
+ 	envirorments/python
+ 	
+ 	cd environments/python
+
+	poi eseguire questi tre comandi:
+	
+	docker build -t luppidavide388645/python-env --build-arg PY_BASE_IMG=3.9 .
+	docker push luppidavide388645/python-env
+	fission env update --name python --image luppidavide388645/python-env ...
+	
+	
+	per entrare nel docker 
+	sdocker run -it --entrypoint /bin/bash luppidavide388645/python-env
+	
+DIPENDENZE:
+
+	prima deee vo fare i passaggi nella sezione DOCKER ed aggiungere le dipendenze
+
+	fission function create --name numpytest --env python --code user.py
+	
+	fission fn test --name=numpytest
+	
+
+GENERAL RULES:
+
+	The return type must be a string, dict, tuple, Response instance, or WSGI callable
+
+
+    
+
+
